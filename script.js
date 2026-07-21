@@ -79,6 +79,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+  // 4. Hero Background Carousel
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-slider-dots .dot');
+  let currentSlide = 0;
+  let slideInterval;
+
+  function goToSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    const next = (currentSlide + 1) % slides.length;
+    goToSlide(next);
+  }
+
+  function startSlideTimer() {
+    slideInterval = setInterval(nextSlide, 5000);
+  }
+
+  function resetSlideTimer() {
+    clearInterval(slideInterval);
+    startSlideTimer();
+  }
+
+  if (slides.length > 0) {
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        goToSlide(index);
+        resetSlideTimer();
+      });
+    });
+
+    startSlideTimer();
+  }
+
   // 5. Scroll Reveal Intersection Observer
   const revealElements = document.querySelectorAll('.scroll-reveal');
   if ('IntersectionObserver' in window) {

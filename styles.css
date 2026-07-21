@@ -158,31 +158,36 @@ img {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
-.instagram-link {
+.social-links {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.85);
-  transition: color var(--transition-fast), transform var(--transition-fast);
+  gap: 16px;
 }
 
-.instagram-link:hover {
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  padding: 4px;
+}
+
+.social-link:hover {
   color: var(--color-gold-primary);
   transform: translateY(-1px);
 }
 
-.instagram-icon {
+.social-icon {
   stroke: currentColor;
+  transition: opacity var(--transition-fast);
 }
 
 .menu-toggle {
-  display: flex;
+  display: none; /* Hidden on desktop, shown on mobile/tablet */
   flex-direction: column;
   gap: 5px;
   padding: 6px;
@@ -217,16 +222,41 @@ img {
   width: 100%;
   display: flex;
   align-items: center;
-  background-image: url('img/hero_BG.png');
+  overflow: hidden;
+}
+
+/* Background Slider */
+.hero-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  overflow: hidden;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.6s ease-in-out, transform 8s ease-out;
+  pointer-events: none;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .hero-bg-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
     linear-gradient(180deg, rgba(8, 6, 5, 0.7) 0%, rgba(8, 6, 5, 0.3) 40%, rgba(8, 6, 5, 0.75) 100%),
     linear-gradient(90deg, rgba(12, 10, 8, 0.88) 0%, rgba(12, 10, 8, 0.5) 45%, rgba(12, 10, 8, 0.15) 100%);
@@ -392,11 +422,19 @@ img {
 
 
 
-/* 5. SCROLL INDICATOR (BOTTOM LEFT) */
-.scroll-indicator {
+/* 5. HERO BOTTOM CONTROLS & SLIDER DOTS */
+.hero-bottom-controls {
   position: absolute;
   bottom: 50px;
   left: 48px;
+  right: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.scroll-indicator {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -414,6 +452,31 @@ img {
   letter-spacing: 0.28em;
   color: rgba(255, 255, 255, 0.65);
   text-transform: uppercase;
+}
+
+.hero-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-slider-dots .dot {
+  width: 24px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.4s ease, width 0.4s ease;
+}
+
+.hero-slider-dots .dot:hover {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-slider-dots .dot.active {
+  width: 42px;
+  background-color: var(--color-gold-primary);
 }
 
 /* 5. ABOUT SECTION - PRI PRIETO (LUXURY LIGHT SECTION) */
@@ -575,6 +638,10 @@ img {
 
   .hero-container {
     padding: 120px 32px 180px 32px;
+  }
+
+  .menu-toggle {
+    display: flex;
   }
 
   .nav {
